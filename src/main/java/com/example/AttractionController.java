@@ -1,12 +1,12 @@
 package com.example;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.List;
@@ -17,8 +17,8 @@ public class AttractionController {
 
     List<Attraction> attractionsList;
 
-    @FXML private Button addButton;
-    @FXML private Button modifyButton;
+    @FXML private Button aboutButton;
+    @FXML private Button exitButton;
 
     @FXML private TableView<Attraction> attractionTable;
     @FXML private TableColumn<Attraction, String> idCol;
@@ -50,7 +50,7 @@ public class AttractionController {
     @FXML
     private void onClickAbout() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.initOwner(addButton.getScene().getWindow());
+        alert.initOwner(aboutButton.getScene().getWindow());
         alert.setTitle("Névjegy");
         alert.setHeaderText("Travel attractions");
         alert.setContentText("Verzió: 1.0\nSzerző: Kala\nLicence: MIT\nSZ-II-N\n2026-12-09");
@@ -66,9 +66,8 @@ public class AttractionController {
         
 
     @FXML
-    private void onModify() {
-        Attraction selected = attractionTable.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
+    private void onClickExit() {
+        Platform.exit();
         
     }
 }
