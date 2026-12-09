@@ -1,6 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.Pane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
+<BorderPane prefHeight="480.0" prefWidth="720.0" styleClass="root-pane"
+            stylesheets="@attractions.css"
+            xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.controllers.AttractionController">
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" />
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT">
+            <children>
+                <Label styleClass="title" text="Attractions" />
+                <Label styleClass="subtitle" text="Manage destinations and categories" />
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="attractionTable" BorderPane.alignment="CENTER">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            <placeholder>
+                <Label text="No attractions found" />
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="countryCol" text="Country" />
+                <TableColumn fx:id="cityCol" text="City" />
+                <TableColumn fx:id="attractionCol" text="Attraction" />
+                <TableColumn fx:id="categoryCol" text="Category" />
+            </columns>
+            <BorderPane.margin>
+                <Insets bottom="20.0" left="20.0" right="10.0" top="20.0" />
+            </BorderPane.margin>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox spacing="12.0" prefWidth="130.0" BorderPane.alignment="TOP_CENTER">
+            <children>
+                <Button fx:id="addButton" styleClass="primary-button" maxWidth="Infinity"
+                        mnemonicParsing="false" text="Add" />
+                <Button fx:id="modifyButton" styleClass="secondary-button" maxWidth="Infinity"
+                        mnemonicParsing="false" text="Modify" />
+            </children>
+            <BorderPane.margin>
+                <Insets bottom="20.0" left="10.0" right="20.0" top="20.0" />
+            </BorderPane.margin>
+        </VBox>
+    </right>
+</BorderPane>
