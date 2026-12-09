@@ -1,4 +1,4 @@
-package com.example.models;
+package com.example;
 
 public class Attraction {
     private int id;

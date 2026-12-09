@@ -1,3 +1,4 @@
+
 .root-pane {
     -fx-background-color: #fff5f9;
     -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -96,3 +97,45 @@
 .secondary-button:pressed {
     -fx-background-color: #fcc2d7;
 }
+
+.pink-dialog {
+    -fx-background-color: #fff5f9;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-border-color: #f3c6d8;
+    -fx-border-width: 1;
+}
+
+/* Header */
+.pink-dialog .header-panel {
+    -fx-background-color: linear-gradient(to right, #d6336c, #f06595);
+    -fx-padding: 16 20 16 20;
+}
+.pink-dialog .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Content text */
+.pink-dialog .content.label {
+    -fx-text-fill: #343a40;
+    -fx-padding: 16 20 8 20;
+    -fx-line-spacing: 4;
+}
+
+/* Button bar */
+.pink-dialog .button-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 12 12;
+}
+.pink-dialog .button-bar .button {
+    -fx-background-color: #d6336c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 22 8 22;
+    -fx-cursor: hand;
+}
+.pink-dialog .button-bar .button:hover   { -fx-background-color: #c2255c; }
+.pink-dialog .button-bar .button:pressed { -fx-background-color: #a61e4d; }

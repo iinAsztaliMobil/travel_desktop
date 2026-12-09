@@ -12,7 +12,7 @@
 <BorderPane prefHeight="480.0" prefWidth="720.0" styleClass="root-pane"
             stylesheets="@attractions.css"
             xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.controllers.AttractionController">
+            fx:controller="com.example.AttractionController">
 
     <top>
         <HBox styleClass="header" alignment="CENTER_LEFT">
@@ -32,6 +32,7 @@
                 <Label text="No attractions found" />
             </placeholder>
             <columns>
+                <TableColumn fx:id="idCol" text="Id" />
                 <TableColumn fx:id="countryCol" text="Country" />
                 <TableColumn fx:id="cityCol" text="City" />
                 <TableColumn fx:id="attractionCol" text="Attraction" />
@@ -47,7 +48,7 @@
         <VBox spacing="12.0" prefWidth="130.0" BorderPane.alignment="TOP_CENTER">
             <children>
                 <Button fx:id="addButton" styleClass="primary-button" maxWidth="Infinity"
-                        mnemonicParsing="false" text="Add" />
+                        mnemonicParsing="false" text="About" onAction="#onClickAbout"/>
                 <Button fx:id="modifyButton" styleClass="secondary-button" maxWidth="Infinity"
                         mnemonicParsing="false" text="Modify" />
             </children>
